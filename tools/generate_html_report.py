@@ -4,7 +4,7 @@ tools/generate_html_report.py
 Generates an all-in-one interactive SPA document for the Kaggle Solution Showcase.
 Includes side-by-side or stacked deep-dive sections:
 - HLD & Systems Architecture (with Mermaid + High-Res Diagrams)
-- Full Solution Writeup (Gold-tier narrative, Math proofs, TL;DR)
+- Full Solution Writeup (narrative, math, TL;DR)
 - Ablation Study & Failure Modes (Waterfall table, Feature dilution, negative results)
 """
 
@@ -74,7 +74,7 @@ def build_unified_html() -> str:
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kaggle S6E10 Champion Solution — Unified Technical Showcase</title>
+  <title>Kaggle S6E10 Airline Satisfaction — Solution</title>
   
   <!-- MathJax for KaTeX/LaTeX equations -->
   <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
@@ -441,7 +441,7 @@ def build_unified_html() -> str:
   <!-- Top Sticky Navigation Bar -->
   <header class="top-nav">
     <a href="#" class="nav-brand">
-      🏆 Kaggle S6E10 Champion Solution
+      Kaggle S6E10 Solution
     </a>
     <nav>
       <ul class="nav-links">
@@ -458,16 +458,16 @@ def build_unified_html() -> str:
     
     <!-- Hero Banner -->
     <section class="hero">
-      <div class="badge-gold">🏆 Top 1% Gold Medal Tier Solution</div>
-      <h1>Airline Passenger Satisfaction Champion Solution</h1>
+      <div class="badge-gold">Private LB 0.96238 · rank 220 / 3,747</div>
+      <h1>Airline Passenger Satisfaction Solution</h1>
       <p class="lead">
         Unified, leak-free competitive ML engineering showcase. Discover the domain insights, mathematical stacking formulation, and modular architecture that shattered the GBDT ceiling.
       </p>
       <div class="meta-pills">
         <span class="pill">Competition: <strong>Playground Series S6E10</strong></span>
         <span class="pill">Final Metric: <strong>0.96342 ROC-AUC</strong></span>
-        <span class="pill">Peak Rank: <strong>Rank 11 / 2,400+ Teams</strong></span>
-        <span class="pill">Author: <strong>Vijai KM — Senior Machine Learning Engineer</strong></span>
+        <span class="pill">Final rank: <strong>220 / 3,747 teams</strong></span>
+        <span class="pill">Author: <strong>Vijai K. Mathew, Senior Machine Learning Engineer</strong></span>
         <span class="pill">License: <strong>MIT</strong></span>
       </div>
     </section>
@@ -570,7 +570,7 @@ flowchart LR
 
     <footer>
       <p>
-        <strong>Kaggle S6E10 Champion Portfolio Showcase</strong> | Crafted by <strong>Vijai KM</strong> (Senior Machine Learning Engineer)<br>
+        <strong>Kaggle S6E10 Airline Satisfaction</strong> | By <strong>Vijai K. Mathew</strong> (Senior Machine Learning Engineer)<br>
         Source Code &amp; Verified Pipelines on <a href="https://github.com/VijaiKMathew/kaggle-s6e10-airline-satisfaction" target="_blank" style="color: var(--accent); font-weight: 700;">GitHub</a> | Released under the <strong>MIT License</strong>
       </p>
     </footer>

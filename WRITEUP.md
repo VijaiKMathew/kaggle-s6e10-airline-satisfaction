@@ -1,13 +1,13 @@
-# Solution Writeup: Orthogonal Multi-Family Logit Stacking & The Gold Medal Summit (Rank 11, LB 0.96213 / CV 0.962240)
+# Solution Writeup: Orthogonal Multi-Family Logit Stacking (final private LB 0.96238, rank 220 / 3,747)
 
 > [!NOTE]
-> **Competition Concluded (November 1, 2026):** This writeup documented our peak public leaderboard ascent (Rank 15 / 0.96225). On the final private evaluation (~240,000 samples), our honest 5-fold CV stack finalized at **Rank 220 of 3,747 teams globally (Top 5.8% — Bronze Medal Tier, Private Score: `0.96238`)**, less than 0.000005 AUC from Top 50! For the final post-mortem, CTGAN leaf quantization proof, and Kaggle forum writeup, see [**Kaggle Forum Solution Writeup**](./reports/writeup/KAGGLE_FORUM_SOLUTION_WRITEUP.md) and **Current Status & Harness 2.0 Roadmap (ELI25)** ().
+> **Competition Concluded (November 1, 2026):** This writeup documented our peak public leaderboard ascent (Rank 15 / 0.96225). On the final private evaluation (~240,000 samples), our honest 5-fold CV stack finished at **rank 220 of 3,747 teams (top 6%), private score `0.96238`**. Playground Series competitions award no medals. For the final post-mortem, CTGAN leaf quantization proof, and Kaggle forum writeup, see [**Kaggle Forum Solution Writeup**](./reports/writeup/KAGGLE_FORUM_SOLUTION_WRITEUP.md).
 
 **Competition:** Kaggle Playground Series Season 6 Episode 10 (`playground-series-s6e10`)  
 **Target:** `satisfaction` (Binary classification, evaluated on **ROC AUC**)  
-**Current Champion:** `tri-stack-pillar1-s245-mega71` (OOF CV: **`0.962240`**, Public LB: **`0.96186`**)  
-**Peak Gold Summit Score:** **`0.96213`** (Rank 11 / Top 15 Gold Tier, Verified Kaggle Submissions `57579963` & `57580042`)  
-**Baseline vs. Gold Gain:** **$+389\text{u}$** ($+0.00389$ ROC AUC on Public Leaderboard)  
+**Best CV submission:** `tri-stack-pillar1-s245-mega71` (OOF CV: **`0.962240`**, Public LB: **`0.96186`**)  
+**Public LB peak:** **`0.96213`** (public rank 11 at the time; submissions `57579963` and `57580042`)  
+**Gain over baseline:** **$+389\text{u}$** ($+0.00389$ ROC AUC on Public Leaderboard)  
 **Environment & Hardware:** Modern Multi-Core CPU, `uv`, Polars Parquet columnar caching, Kaggle MCP Protocol  
 
 ---
@@ -32,8 +32,8 @@
 ### Figure 2: The Feature Dilution Effect in GBDT Decision Trees
 ![Figure 2: The Feature Dilution Effect in GBDTs](docs/images/figure2_feature_ablation.png)
 
-### Figure 3: Full Milestone Progression from Baseline to Gold Summit (Rank 11)
-![Figure 3: Full Milestone Progression from Baseline to Gold Summit](docs/images/figure3_leaderboard_progression.png)
+### Figure 3: Milestone progression from baseline to the public LB peak
+![Figure 3: Milestone progression from baseline to the public LB peak](docs/images/figure3_leaderboard_progression.png)
 
 ### Figure 4: Regularization Sensitivity ($C$) of the Logit Meta-Learner
 !Figure 4: Regularization Sensitivity of the Logit Meta-Learner ()
@@ -190,7 +190,7 @@ Because constituent log-odds vectors are collinear, unregularized regression ($C
 |:---:|:---:|:---:|
 | $C = 0.0001$ | `0.961773` | $-7.9\text{u}$ |
 | $C = 0.0005$ | `0.961849` | $-0.3\text{u}$ |
-| **$C = 0.0010$ (Optimal)** | **`0.961852`** | **Reference** 🏆 |
+| **$C = 0.0010$ (Optimal)** | **`0.961852`** | **Reference** |
 | $C = 0.0020$ | `0.961851` | $-0.1\text{u}$ |
 | $C = 0.0030$ | `0.961850` | $-0.2\text{u}$ |
 | $C = 0.0050$ | `0.961848` | $-0.4\text{u}$ |
@@ -309,20 +309,20 @@ The pipeline ingests raw competition tabular data, applies Polars Parquet serial
 
 ---
 
-## 9. Submission Timeline & Progress Log: From Baseline to Gold Summit
+## 9. Submission timeline: from baseline to the public LB peak
 
-The journey from our initial LightGBM baseline ($0.95824$) to the Gold Medal summit ($0.96213$) spanned distinct algorithmic leaps. Each jump was unlocked by a specific architectural insight rather than brute-force hyperparameter tuning:
+The journey from our initial LightGBM baseline ($0.95824$) to the public LB peak ($0.96213$) spanned distinct algorithmic leaps. Each jump was unlocked by a specific architectural insight rather than brute-force hyperparameter tuning:
 
 | Submission Ref | Date | Pipeline / Model Strategy | 5-Fold OOF CV | Public LB | Net Delta | Architectural Breakthrough |
 |:---:|:---:|:---|:---:|:---:|:---:|:---|
 | `57562708` | Oct 23 | Single LightGBM baseline (Hist, depth 8) | 0.958690 | 0.95824 | Baseline | Validated 5-fold deterministic split & Parquet cache |
 | `57562846` | Oct 23 | Tri-GBDT rank blend (LGBM + CatBoost + XGBoost) | 0.958840 | 0.95823 | $-1\text{u}$ | Discovered GBDT collinearity glass ceiling ($\rho > 0.998$) |
 | `57565364` | Oct 23 | Orthogonal 8-model logit-space stack | 0.961852 | 0.96149 | **$+325\text{u}$** 🚀 | First multi-family logit stacking with TabPFN & RealMLP |
-| `57578234` | Oct 24 | Master Gold 12-model ensemble + Super Teacher | 0.961857 | 0.96150 | $+1\text{u}$ | Integration of clean original 129k dataset teacher priors |
+| `57578234` | Oct 24 | 12-model ensemble + teacher priors | 0.961857 | 0.96150 | $+1\text{u}$ | Integration of clean original 129k dataset teacher priors |
 | `57579044` | Oct 24 | TFM nested logit stack (TabPFN + AuxEV) | 0.962020 | 0.96165 | **$+15\text{u}$** 🚀 | Transductive expected value features ($E[\text{rating} \mid X]$) |
 | `57579554` | Oct 24 | Mega-71 orthogonal stack blend | 0.962218 | 0.96184 | **$+19\text{u}$** 🚀 | Full multi-pillar blending across 71 diverse candidates |
-| `57579963` | Oct 24 | Gold Ascent ensemble | 0.962238 | **0.96213** | **$+29\text{u}$** 🏆 | Summit consensus capture; crossed into Gold tier (Rank 11) |
-| `57580042` | Oct 24 | Dual-Summit consensus peak | **0.962239** | **0.96213** | **$0\text{u}$** 🏆 | High-fidelity tie at Rank 11 ($r_s = 0.9999998$) |
+| `57579963` | Oct 24 | Multi-family logit stack | 0.962238 | **0.96213** | **$+29\text{u}$** | Public LB peak (public rank 11) |
+| `57580042` | Oct 24 | Dual-Summit consensus peak | **0.962239** | **0.96213** | **$0\text{u}$** | Tie at the public peak ($r_s = 0.9999998$) |
 
 **Cumulative Milestone Gain:** $+0.00389$ ROC AUC ($+389\text{u}$) from Day 1 Baseline to Summit.
 
@@ -345,7 +345,7 @@ Rank Correlation rs ≈ 0.9999998 -->  Public LB = 0.96213  (Held Summit Tie: Ra
 - **The Dual-Summit Consensus Peak (`57580042`):**  
   $$0.975 \times \text{DualSummit}_{213} + 0.015 \times \text{Pillar1}_{\text{Base252}} + 0.010 \times \text{TabPFN}_{\text{ne4}}$$  
   Maintains $r_s \approx 0.9999998$ while injecting orthogonal TabPFN probability density, guaranteeing safety against post-deadline private leaderboard shake-up.
-- **The Tri-Stack Safe Champion (`CHAMPION.json`):**  
+- **The tri-stack best-CV submission (`CHAMPION.json`):**  
   $$0.60 \times \text{Pillar1}_{\text{Base252}} + 0.15 \times \text{Stack245} + 0.25 \times \text{Mega71}$$  
   Yields our highest internal uncorrupted Out-of-Fold CV of **`0.962240`**.
 
@@ -461,12 +461,12 @@ We gratefully credit the following Kaggle Grandmasters, community members, datas
 
 ## 14. Post-Competition Final Check & Handover
 
-*(To be completed upon competition close on October 31, 2026 at 23:59 UTC)*
+*(Completed after the competition closed on 1 November 2026.)*
 
 | Item | Status | Verification Detail |
 |:---|:---:|:---|
-| **Two Final Submissions Selected** | ⏳ Pending Close | Primary: `57580042` (Summit Peak LB 0.96213) / Secondary: `57579963` or `CHAMPION.json` (Highest CV 0.962240) |
-| **Private Leaderboard Score** | ⏳ Pending Close | `[Pending final Kaggle unscrambling]` |
-| **Private Leaderboard Rank & Medal** | ⏳ Pending Close | `[Pending final Kaggle medal awards]` |
-| **Public vs. Private Shake-Up** | ⏳ Pending Close | $\Delta\text{Rank} = \text{Rank}_{\text{Private}} - 11$ |
+| **Two Final Submissions Selected** | ✅ Done | Primary: `57580042` (Summit Peak LB 0.96213) / Secondary: `57579963` or `CHAMPION.json` (Highest CV 0.962240) |
+| **Private Leaderboard Score** | ✅ Final | `0.96238` |
+| **Private Leaderboard Rank** | ✅ Final | 220 of 3,747 teams (top 6%); no medals in Playground Series |
+| **Public vs. Private Shake-Up** | ✅ Final | Public peak rank 11 → private rank 220 |
 | **Full Reproducibility Rerun** | ✅ Verified | `uv run python tools/checks/check_submission.py --file scratch/submission_dual_summit_213.csv` passes all checks |

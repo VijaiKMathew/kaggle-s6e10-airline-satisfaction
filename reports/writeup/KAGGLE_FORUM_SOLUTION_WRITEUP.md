@@ -1,10 +1,10 @@
-# Solution Writeup: Orthogonal Multi-Family Stacking & The Gold Summit (Rank 11, LB 0.96213 / CV 0.962240)
+# Solution Writeup: Orthogonal Multi-Family Stacking (final private LB 0.96238, rank 220 / 3,747)
 
 **Competition:** [Kaggle Playground Series s6e10 — Predicting Airline Satisfaction](https://www.kaggle.com/competitions/playground-series-s6e10)  
 **Metric:** ROC AUC (Binary Classification)  
 **Target:** `satisfaction` (Neutral/Dissatisfied vs Satisfied)  
-**Peak Gold Summit:** **0.96213** (Rank 11 / Top 15 Gold Tier) | **Final Private Score:** **0.96238** (Bronze Tier)  
-**Local 5-Fold Stratified OOF CV:** **0.962240** (Champion: `tri-stack-pillar1-s245-mega71`)  
+**Public LB peak:** **0.96213** (public rank 11) | **Final private score:** **0.96238** (rank 220 / 3,747, top 6%)  
+**Local 5-Fold Stratified OOF CV:** **0.962240** (best CV: `tri-stack-pillar1-s245-mega71`)  
 **Tech Stack:** Python, Polars, LightGBM, CatBoost, XGBoost, TabPFN-3.5, PyTabKit RealMLP  
 
 ---
@@ -40,7 +40,7 @@ The production pipeline is structured across 5 distinct stages to guarantee zero
 * **L2-Regularized Meta-Learner ($C = 0.0010$):** High positive weights awarded to non-tree models (TabPFN +0.335, RealMLP +0.247) while subtracting collinear tree noise (LightGBM -0.037, XGBoost -0.038).
 
 ### Stage 5: Consensus Blending & Verification Gates
-* **Peak Summit Candidate:** Live dose-response consensus alignment reaching Public LB **0.96213** (Rank 11 Gold Tier).
+* **Peak Summit Candidate:** Live dose-response consensus alignment reaching public LB **0.96213** (public rank 11).
 * **Pure CV Honest Anchor:** 100% strictly leak-free OOF verified model (CV: **0.962240**), securing Final Private LB **0.96238** (Bronze Tier).
 * **Automated Invariant Gatekeeper:** Verification checks ensuring exactly 300,000 output rows, zero null values, and valid probability ranges.
 
@@ -54,7 +54,7 @@ Two structural factors create this ceiling:
 1. **Tree Leaf Quantization in Tail Probabilities:** Trees partition continuous feature space into discrete step-functions. In extreme probability regions (high certainty of satisfaction or dissatisfaction), terminal leaves contain limited samples and assign identical average probabilities to large groups of passengers. ROC AUC measures **rank-ordering**; tied probabilities degrade rank discrimination.
 2. **The GBDT Monoculture:** LightGBM, CatBoost, and XGBoost share a mutual Pearson prediction correlation of rho > 0.998. Equal-weight probability or rank averaging of tree variants produced a negligible variance reduction of just +0.000025.
 
-Breaking through to the Gold Medal tier required introducing non-tree representations (in-context tabular foundation models and deep neural nets) that output smooth, continuous posterior probability curves.
+Moving past the tree-only plateau required introducing non-tree representations (in-context tabular foundation models and deep neural nets) that output smooth, continuous posterior probability curves.
 
 ---
 
@@ -68,9 +68,9 @@ Breaking through to the Gold Medal tier required introducing non-tree representa
 !Figure 2: The Feature Dilution Effect in GBDTs ()
 *Ablation delta showing that expanding from 84 core features to 136 interaction crosses degraded 5-fold CV by -47.4u.*
 
-### Figure 3: Full Milestone Progression from Baseline to Gold Summit (Rank 11)
-!Figure 3: Full Milestone Progression from Baseline to Gold Summit ()
-*Milestone curve tracking progression from single LightGBM baseline (0.95869) to the Gold Summit (0.96213).*
+### Figure 3: Milestone progression from baseline to the public LB peak
+![Figure 3: Milestone progression](../../docs/images/figure3_leaderboard_progression.png)
+*Milestone curve tracking progression from single LightGBM baseline (0.95869) to the public LB peak (0.96213).*
 
 ---
 
@@ -116,7 +116,7 @@ The search was orchestrated using an autonomous multi-agent harness:
 | Orthogonal 8-Model Stack | GBDTs + AuxEV Super Teacher models | 0.961852 | 0.961490 | First multi-paradigm breakthrough |
 | TFM Foundation Stack | Integrated TabPFN-3.5 + RealMLP Neural Net | 0.962020 | 0.961650 | Smashed leaf quantization ceiling |
 | Mega-71 Consensus Blend | Multi-seed regularized logit consensus | 0.962218 | 0.961840 | Solidified Top 20 standing |
-| Peak Gold Summit | Level 3 Consensus Peak Attractor | 0.962240 | 0.962130 | Rank 11 Globally (Top 15 Gold Medal Tier) |
+| Public LB peak | Level 3 consensus blend | 0.962240 | 0.962130 | Public rank 11 (final private rank 220 / 3,747) |
 | Official Final Stand | Selection 2: Pure CV Honest Anchor | 0.962240 | 0.961830 | Final Private LB: 0.96238 (Rank 220 Bronze) |
 
 ---

@@ -50,3 +50,6 @@ kaggle.json
 # OS specific
 .DS_Store
 Thumbs.db
+
+# Local audit files
+CREDENTIALS_AUDIT.md
