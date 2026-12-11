@@ -62,32 +62,32 @@ draw.text((385, 28), "AIRLINE SATISFACTION", fill=(148, 163, 184, 255), font=fon
 
 # 2. Main High-Impact Title (High Contrast Crisp White & Sky Blue)
 draw.text((32, 60), "Orthogonal Multi-Family Stacking", fill=(255, 255, 255, 255), font=font_title)
-draw.text((32, 94), "& The Gold Summit", fill=(56, 189, 248, 255), font=font_title_sub) # #38bdf8
+draw.text((32, 94), "in Log-Odds Space", fill=(56, 189, 248, 255), font=font_title_sub) # #38bdf8
 
 # 3. Big Metric Cards / Badges (Centered, Large, readable from far away)
-# Card 1: Peak Gold Rank 11
+# Card 1: public peak rank 11
 draw.rounded_rectangle([32, 134, 185, 206], radius=8, fill=(30, 41, 59, 255), outline=(234, 179, 8, 255), width=2)
 draw.text((44, 142), "PUBLIC LEADERBOARD", fill=(148, 163, 184, 255), font=font_pill_label)
-draw.text((44, 162), "Rank 11 (Gold)", fill=(250, 204, 21, 255), font=font_pill_val) # Yellow gold
+draw.text((44, 162), "Peak rank 11", fill=(250, 204, 21, 255), font=font_pill_val) # Yellow gold
 draw.text((44, 184), "0.96213 ROC AUC", fill=(226, 232, 240, 255), font=font_badge)
 
 # Card 2: 5-Fold Stratified OOF CV
 draw.rounded_rectangle([198, 134, 351, 206], radius=8, fill=(30, 41, 59, 255), outline=(56, 189, 248, 255), width=2)
 draw.text((210, 142), "5-FOLD LOCAL CV", fill=(148, 163, 184, 255), font=font_pill_label)
 draw.text((210, 162), "0.962240 OOF", fill=(56, 189, 248, 255), font=font_pill_val) # Cyan
-draw.text((210, 184), "Champion Stack", fill=(226, 232, 240, 255), font=font_badge)
+draw.text((210, 184), "Final stack", fill=(226, 232, 240, 255), font=font_badge)
 
 # Card 3: Final Private Result
 draw.rounded_rectangle([364, 134, 528, 206], radius=8, fill=(30, 41, 59, 255), outline=(52, 211, 153, 255), width=2)
 draw.text((376, 142), "FINAL PRIVATE LB", fill=(148, 163, 184, 255), font=font_pill_label)
 draw.text((376, 162), "0.96238 Score", fill=(52, 211, 153, 255), font=font_pill_val) # Emerald
-draw.text((376, 184), "Bronze Medal Tier", fill=(226, 232, 240, 255), font=font_badge)
+draw.text((376, 184), "Rank 220 / 3,747", fill=(226, 232, 240, 255), font=font_badge)
 
 # 4. Tech Highlights Bar / Footer
 draw.rounded_rectangle([32, 222, 528, 256], radius=6, fill=(15, 23, 42, 255), outline=(51, 65, 85, 255), width=1)
 draw.text((42, 231), "TabPFN-3.5  |  PyTabKit RealMLP  |  Survey Zero N/A  |  Logit Stacking", fill=(203, 213, 225, 255), font=font_footer)
 
 # Save exact 560x280 PNG
-out_path = Path("/Users/vijaikm/Documents/Other-AI-stuff/3-kaggle/playground-series-s6e10/docs/images/thumbnail_560x280.png")
+out_path = Path(__file__).resolve().parents[2] / "docs" / "images" / "thumbnail_560x280.png"
 img.save(out_path, format="PNG", optimize=True)
 print(f"Generated exact 560x280 thumbnail: {out_path.stat().st_size} bytes")
