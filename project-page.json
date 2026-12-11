@@ -1,0 +1,106 @@
+{
+  "repo": "kaggle-s6e10-airline-satisfaction",
+  "out": "docs/index.html",
+  "title": "Airline satisfaction: logit-space stacking past the tree-model ceiling",
+  "eyebrow": "Kaggle Playground S6E10 · 2026",
+  "lead": "A reproducible tabular pipeline for Kaggle Playground S6E10. It stacks tree models with a tabular transformer and an MLP in log-odds space, and picks the final submission on cross-validation rather than the public leaderboard.",
+  "metrics": [
+    {
+      "value": "0.96238",
+      "label": "Private LB ROC AUC",
+      "source": "https://github.com/VijaiKMathew/kaggle-s6e10-airline-satisfaction/blob/main/CHAMPION.json"
+    },
+    {
+      "value": "220 / 3,747",
+      "label": "Final private rank (top 6%)",
+      "source": "https://www.kaggle.com/competitions/playground-series-s6e10/leaderboard"
+    },
+    {
+      "value": "0.962238",
+      "label": "5-fold out-of-fold ROC AUC",
+      "source": "https://github.com/VijaiKMathew/kaggle-s6e10-airline-satisfaction/blob/main/CHAMPION.json"
+    }
+  ],
+  "tools": [
+    "Python",
+    "uv",
+    "Polars",
+    "LightGBM",
+    "CatBoost",
+    "XGBoost",
+    "TabPFN",
+    "scikit-learn"
+  ],
+  "problem": "Predict whether an airline passenger is satisfied from about 700,000 synthetic survey rows, scored on ROC AUC. Gradient-boosted trees all plateau around 0.958 to 0.959 and agree with each other almost perfectly (rank correlation above 0.998), so averaging more of them adds nothing.",
+  "figure": {
+    "src": "images/s6e10/figure1_models_and_weights.png",
+    "alt": "Two bar charts. Left: out-of-fold ROC AUC by model, from 0.9583 for a local XGBoost to 0.96224 for the final stack. Right: meta-learner weights, highest for TabPFN (+0.34) and RealMLP (+0.25), near zero or negative for the local tree models.",
+    "caption": "Left: out-of-fold ROC AUC per model family. Right: weights from the L2-regularised logistic meta-learner (C = 0.001). The non-tree models carry the most weight."
+  },
+  "decisions": [
+    [
+      "Treat a survey rating of 0 as 'did not use the service', not 'very unhappy'",
+      "A +45u gain from separate indicator flags, at the cost of more features to validate."
+    ],
+    [
+      "Add a tabular transformer (TabPFN) and an MLP beside the trees",
+      "They disagree with the trees, which is what the stack needs, but they are slower to train."
+    ],
+    [
+      "Stack in log-odds space with strong L2 (C = 0.001)",
+      "Redundant tree variants shrink toward zero; probability and rank blending did worse."
+    ],
+    [
+      "Choose the final submission on 5-fold CV, not public LB",
+      "The public peak (0.96213, public rank 11) did not hold; the CV pick scored 0.96238 privately."
+    ],
+    [
+      "Drop 32 noisy interaction features",
+      "+18u on the private score and a smaller, faster pipeline."
+    ]
+  ],
+  "result": "Final private ROC AUC 0.96238, rank 220 of 3,747 teams (top 6%). The public leaderboard peaked at 0.96213 (rank 11 at the time) before the private shake-up. Every submission is logged in the [writeup](https://github.com/VijaiKMathew/kaggle-s6e10-airline-satisfaction/blob/main/WRITEUP.md) timeline.",
+  "progression": {
+    "title": "Submission timeline",
+    "columns": [
+      "Milestone",
+      "5-fold CV",
+      "Public LB"
+    ],
+    "rows": [
+      [
+        "Single LightGBM baseline",
+        "0.958690",
+        "0.95824"
+      ],
+      [
+        "12-model ensemble + teacher priors",
+        "0.961857",
+        "0.96150"
+      ],
+      [
+        "Multi-family logit stack (public peak)",
+        "0.962238",
+        "0.96213"
+      ],
+      [
+        "Final private score",
+        "0.962238",
+        "Private 0.96238"
+      ]
+    ],
+    "note": "From the submission log in [WRITEUP.md](https://github.com/VijaiKMathew/kaggle-s6e10-airline-satisfaction/blob/main/WRITEUP.md)."
+  },
+  "links": {
+    "writeup": "https://github.com/VijaiKMathew/kaggle-s6e10-airline-satisfaction/blob/main/WRITEUP.md",
+    "code": "https://github.com/VijaiKMathew/kaggle-s6e10-airline-satisfaction",
+    "kaggle": "https://www.kaggle.com/competitions/playground-series-s6e10"
+  },
+  "not_again": [
+    "Target encoding without shrinkage: it leaked across folds and hurt the test score.",
+    "Stacking ten similar LightGBM variants: correlation above 0.99 gave no variance reduction.",
+    "KNN features: a large memory cost for no measurable gain."
+  ],
+  "reproduce": "git clone https://github.com/VijaiKMathew/kaggle-s6e10-airline-satisfaction.git\ncd kaggle-s6e10-airline-satisfaction\nmake all   # set up, fetch data, train, evaluate, write the submission",
+  "license": "MIT"
+}

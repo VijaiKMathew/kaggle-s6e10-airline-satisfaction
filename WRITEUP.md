@@ -27,13 +27,13 @@
 ## Visual Summary: Milestones, Weights & Sensitivity
 
 ### Figure 1: Constituent Models & Meta-Learner Stacking Weights
-![Figure 1: Multi-Family Orthogonal Ensembling & Logit Meta-Weights](docs/images/figure1_models_and_weights.png)
+![Figure 1: Multi-Family Orthogonal Ensembling & Logit Meta-Weights](docs/images/s6e10/figure1_models_and_weights.png)
 
 ### Figure 2: The Feature Dilution Effect in GBDT Decision Trees
-![Figure 2: The Feature Dilution Effect in GBDTs](docs/images/figure2_feature_ablation.png)
+![Figure 2: The Feature Dilution Effect in GBDTs](docs/images/s6e10/figure2_feature_ablation.png)
 
 ### Figure 3: Milestone progression from baseline to the public LB peak
-![Figure 3: Milestone progression from baseline to the public LB peak](docs/images/figure3_leaderboard_progression.png)
+![Figure 3: Milestone progression from baseline to the public LB peak](docs/images/s6e10/figure3_leaderboard_progression.png)
 
 ### Figure 4: Regularization Sensitivity ($C$) of the Logit Meta-Learner
 !Figure 4: Regularization Sensitivity of the Logit Meta-Learner ()

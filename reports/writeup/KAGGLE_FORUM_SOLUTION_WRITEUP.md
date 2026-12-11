@@ -69,7 +69,7 @@ Moving past the tree-only plateau required introducing non-tree representations 
 *Ablation delta showing that expanding from 84 core features to 136 interaction crosses degraded 5-fold CV by -47.4u.*
 
 ### Figure 3: Milestone progression from baseline to the public LB peak
-![Figure 3: Milestone progression](../../docs/images/figure3_leaderboard_progression.png)
+![Figure 3: Milestone progression](../../docs/images/s6e10/figure3_leaderboard_progression.png)
 *Milestone curve tracking progression from single LightGBM baseline (0.95869) to the public LB peak (0.96213).*
 
 ---

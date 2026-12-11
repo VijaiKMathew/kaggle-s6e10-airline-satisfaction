@@ -1,20 +1,14 @@
 # Kaggle S6E10: Airline Passenger Satisfaction
 
 [![CI & Code Quality](https://github.com/VijaiKMathew/kaggle-s6e10-airline-satisfaction/actions/workflows/ci.yml/badge.svg)](https://github.com/VijaiKMathew/kaggle-s6e10-airline-satisfaction/actions/workflows/ci.yml)
-[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Live%20Showcase-38bdf8.svg?style=flat&logo=github)](https://vijaikmathew.github.io/kaggle-s6e10-airline-satisfaction/)
-[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Package Manager: uv](https://img.shields.io/badge/managed%20by-uv-261230.svg?style=flat&logo=python)](https://github.com/astral-sh/uv)
-[![Kaggle Rank](https://img.shields.io/badge/Private%20LB-rank%20220%20%2F%203%2C747-blue.svg)](https://www.kaggle.com/competitions/playground-series-s6e10/leaderboard)
-[![Evaluation Metric](https://img.shields.io/badge/Private%20ROC--AUC-0.96238-success.svg)](#-validation--leaderboard-progression)
 
 > Complete, leak-free, 1-command reproducible machine learning pipeline for the Kaggle Playground Series S6E10 competition, finishing at **rank 220 of 3,747 teams (top 6%)** with a private ROC AUC of **0.96238**.
 >
-> 🌐 **[View Live GitHub Pages Showcase](https://vijaikmathew.github.io/kaggle-s6e10-airline-satisfaction/)** | 📖 **[Read the full writeup](WRITEUP.md)**
+> **[Project page](https://vijaikmathew.github.io/kaggle-s6e10-airline-satisfaction/)** | 📖 **[Read the full writeup](WRITEUP.md)**
 
 ---
 
-## 📌 Summary
+## Summary
 
 Predicting airline passenger satisfaction requires extracting subtle interaction effects between service touchpoints while maintaining strict generalization against synthetic data quirks.
 
@@ -26,7 +20,7 @@ Predicting airline passenger satisfaction requires extracting subtle interaction
 
 ---
 
-## 📚 Deep-Dive Technical Documentation
+## Deep-Dive Technical Documentation
 
 | Document | Focus & Key Insights |
 | :--- | :--- |
@@ -38,7 +32,7 @@ Predicting airline passenger satisfaction requires extracting subtle interaction
 
 ---
 
-## 🏛️ System Architecture
+## System Architecture
 
 ```mermaid
 flowchart TD
@@ -76,7 +70,7 @@ flowchart TD
 
 ---
 
-## 📊 Validation & Leaderboard Progression
+## Validation & Leaderboard Progression
 
 Numbers from the submission log in [WRITEUP.md](WRITEUP.md) and [`CHAMPION.json`](CHAMPION.json).
 
@@ -89,7 +83,7 @@ Numbers from the submission log in [WRITEUP.md](WRITEUP.md) and [`CHAMPION.json`
 
 ---
 
-## 🚀 Quickstart & Reproducibility (via `make` & `uv`)
+## Quickstart & Reproducibility (via `make` & `uv`)
 
 ### 1. Prerequisites
 Ensure you have [uv](https://github.com/astral-sh/uv) and the [Kaggle CLI](https://github.com/Kaggle/kaggle-api) installed:
@@ -117,7 +111,7 @@ make all
 
 ---
 
-## 💡 What Worked vs. What Didn't
+## What Worked vs. What Didn't
 
 ### What Worked:
 - **Structural zero indicator flags** for survey fields.
@@ -131,7 +125,7 @@ make all
 
 ---
 
-## 👤 Author & Acknowledgments
+## Author & Acknowledgments
 
 - **Author:** [Vijai K. Mathew](https://in.linkedin.com/in/vijaikmathew), Senior Machine Learning Engineer
 - **Competition:** [Kaggle Playground Series S6E10](https://www.kaggle.com/competitions/playground-series-s6e10)
