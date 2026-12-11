@@ -993,7 +993,7 @@ flowchart TB
 
     subgraph GATES["6. Guarded Operations & Provenance"]
         PRECHECK["Verification Gates<br/>check_submission.py<br/>check_champion.py<br/>check_secrets.py"]
-        CHAMP_LEDGER["Cryptographic Champion Registry<br/>CHAMPION.json (SHA256)"]
+        CHAMP_LEDGER["Cryptographic best-submission registry<br/>CHAMPION.json (SHA256)"]
         MCP_RUNNER["Kaggle MCP Uploader<br/>tools/kaggle/upload_blob.py"]
     end
 
@@ -1490,8 +1490,8 @@ stateDiagram-v2
         CheckHashIntegrity --> [*]
     }
 
-    CheckChampion --> SubmissionBlocked: CV <= Current Champion
-    CheckChampion --> CheckSecrets: CV > Current Champion (0.96224)
+    CheckChampion --> SubmissionBlocked: CV <= Current Best
+    CheckChampion --> CheckSecrets: CV > Current Best (0.96224)
 
     state CheckSecrets {
         [*] --> ScanStagedCode
@@ -1674,7 +1674,7 @@ def post_process_preds(oof_preds, test_preds):
 ├── tools/
 │   ├── checks/
 │   │   ├── check_submission.py        # Gate 1: Submission validation
-│   │   ├── check_champion.py          # Gate 2: Champion advancement gate
+│   │   ├── check_champion.py          # Gate 2: Best advancement gate
 │   │   └── check_secrets.py           # Gate 3: Credential leak audit
 │   └── kaggle/
 │       └── upload_blob.py             # Authenticated Kaggle blob upload streamer
