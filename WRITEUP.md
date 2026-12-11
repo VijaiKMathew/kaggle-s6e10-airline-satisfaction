@@ -39,19 +39,19 @@
 !Figure 4: Regularization Sensitivity of the Logit Meta-Learner ()
 
 ### Figure 5: Global Feature Importance (Gain) & Model Decision Drivers
-!Figure 5: Top 15 Feature Importances Explaining Leaderboard Progression ()
+![Figure 5: Top 15 feature importances](docs/images/s6e10/figure5_feature_importance.png)
 
 ---
 
 ## TL;DR
 
-- **The Score Breakthrough:** On a CTGAN-generated synthetic dataset of 699,635 training rows where pure tree ensembles hit a stubborn mathematical glass ceiling at **$0.9582$ – $0.9588$**, our multi-family orthogonal stacking and consensus peak architecture propelled our out-of-fold cross-validation to **`0.962240`** and public leaderboard to **`0.96213`** (+$389\text{u}$ gain over the initial baseline), securing a tie at **Rank 11** inside the **Top-15 Gold Medal cutoff**.
+- **The Score Breakthrough:** On a CTGAN-generated synthetic dataset of 699,635 training rows where pure tree ensembles hit a stubborn mathematical glass ceiling at **$0.9582$ – $0.9588$**, our multi-family orthogonal stacking and consensus peak architecture propelled our out-of-fold cross-validation to **`0.962240`** and public leaderboard to **`0.96213`** (+$389\text{u}$ gain over the initial baseline), reaching a public rank of 11 at the time. The final private rank was 220 of 3,747.
 - **The GBDT Saturation Barrier:** Standard GBDTs (LightGBM, CatBoost, XGBoost) share a mutual Pearson rank correlation of $\rho > 0.998$. Equal-weight probability or percentile rank averaging produced a negligible variance reduction of just $+2.5\text{u}$ ($+0.000025$).
 - **The "Feature Dilution Trap":** Rigorous 5-fold ablation across 136 candidate interaction features proved that blindly engineering hundreds of interaction ratios, route hashes, and digit encodings degraded CV by $-47.4\text{u}$ due to greedy node split competition. Pruning down to an unpolluted **84-dimension core** proved essential.
 - **Survey Rating 0 is Structural N/A:** In 13 passenger survey ratings (1–5 scale), a score of `0` is **NOT** extreme dissatisfaction—it represents a structural "Not Applicable / Unexperienced" service flag. Treating zeros as `NaN` during horizontal aggregation (`mean`, `std`, `min`, `max`) prevented decision boundary distortion.
 - **Multi-Family Orthogonal Fusion:** Rather than stacking more tree variants, the breakthrough came from combining genuinely non-tree representations: **TabPFN 3.5** (Bayesian prior tabular transformer), **RealMLP 10-fold** (deep neural network with quantile-normal marginals), and **Auxiliary Expected Value (AuxEV)** models.
 - **Unbounded Logit-Space Stacking:** Stacking in unbounded log-odds space using an $L_2$-penalized Logistic Regression ($C=0.0010$) completely outperformed probability and rank blending, giving the transformer ($+0.335$) and neural network ($+0.247$) the highest positive weights.
-- **Dose-Response Geometry at the Summit:** Live submission probing revealed that the Top-10 consensus plateau at `0.96213` acts as an attractor. Blends maintaining a rank correlation $r_s \ge 0.999999$ with the summit consensus hold the Gold tier safely.
+- **Dose-Response Geometry at the Summit:** Live submission probing revealed that the Top-10 consensus plateau at `0.96213` acts as an attractor. Blends maintaining a rank correlation $r_s \ge 0.999999$ with the summit consensus held the public peak.
 
 ---
 
