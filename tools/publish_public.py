@@ -4,7 +4,7 @@ tools/publish_public.py
 Automated export pipeline from Private Kaggle Workspace to Public Portfolio Repo.
 
 Usage:
-    python tools/publish_public.py --dest /path/to/public-repo --commit-msg "feat: release champion pipeline" [--push]
+    python tools/publish_public.py --dest /path/to/public-repo --commit-msg "feat: release pipeline" [--push]
 """
 
 import argparse
@@ -104,6 +104,9 @@ def verify_security(dest_root: Path):
             if path.suffix.lower() in FORBIDDEN_EXTENSIONS:
                 leaks.append(str(path))
             # Scan text files for potential API tokens
+            # The two export tools name these tokens as patterns, not values.
+            if path.name in ("publish_public.py", "sync_writeup.py"):
+                continue
             if path.suffix.lower() in [".py", ".sh", ".yaml", ".json", ".md"]:
                 content = path.read_text(errors="ignore")
                 if "KAGGLE_KEY" in content or "AWS_SECRET" in content or "ghp_" in content:
@@ -115,6 +118,21 @@ def verify_security(dest_root: Path):
             print(f"  - {leak}")
         sys.exit(1)
     print("\n✅ Security and Data Privacy Audit Passed.")
+
+
+def verify_public_wording(dest_root: Path):
+    """Fail closed if the export would bring back claims, name variants or personal files.
+
+    Runs ~/.agents/bin/public-repo-guard (set PUBLIC_REPO_GUARD to override the path)
+    on the exported tree. See the profile decisions of 2026-12-11.
+    """
+    guard = Path(os.environ.get("PUBLIC_REPO_GUARD", Path.home() / ".agents/bin/public-repo-guard"))
+    if not guard.exists():
+        print(f"\n❌ public-repo-guard not found at {guard}. Not committing.")
+        sys.exit(1)
+    if subprocess.run([sys.executable, str(guard), "--tree", str(dest_root)]).returncode != 0:
+        print("\n❌ Fix the wording in the private source, then publish again.")
+        sys.exit(1)
 
 
 def git_commit_and_push(dest_root: Path, commit_msg: str, push: bool):
@@ -148,7 +166,7 @@ def git_commit_and_push(dest_root: Path, commit_msg: str, push: bool):
 def main():
     parser = argparse.ArgumentParser(description="Export sanitized production files to public repo.")
     parser.add_argument("--dest", required=True, help="Absolute path to public git repository")
-    parser.add_argument("--commit-msg", default="feat: release reproducible champion pipeline", help="Git commit message")
+    parser.add_argument("--commit-msg", default="feat: release reproducible pipeline", help="Git commit message")
     parser.add_argument("--push", action="store_true", help="Push immediately to remote public repo")
     args = parser.parse_args()
 
@@ -162,6 +180,7 @@ def main():
     print(f"Starting export:\n  From: {src_root}\n  To:   {dest_root}\n")
     sanitize_directory(src_root, dest_root)
     verify_security(dest_root)
+    verify_public_wording(dest_root)
     git_commit_and_push(dest_root, args.commit_msg, args.push)
 
 
